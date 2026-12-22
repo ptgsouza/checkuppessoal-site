@@ -95,7 +95,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.86);backdrop-f
 .quote{border-left:3px solid var(--primary);background:var(--surface);padding:24px 26px;border-radius:0 14px 14px 0;font-size:19px}
 .gallery{display:flex;gap:22px;overflow-x:auto;padding:46px 24px 20px;scroll-snap-type:x mandatory}
 .shot{flex:0 0 236px;scroll-snap-align:center}
-.shot img{width:100%;height:500px;object-fit:cover;object-position:top center;border-radius:22px;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.shot img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.anual{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.anual ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.anual li{padding-left:30px;position:relative;color:var(--muted);font-size:17px;line-height:1.6}
+.anual li::before{content:"✓";position:absolute;left:0;color:var(--primary);font-weight:700}
+.anual li b{color:var(--text)}
+.anual-fotos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.anual-fotos img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+@media(max-width:900px){.anual{grid-template-columns:1fr;gap:44px}}
 .shot p{text-align:center;margin-top:14px;font-size:15px;color:var(--muted);font-weight:500}
 .dl{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px}
 @media(max-width:800px){.dl{grid-template-columns:1fr}}
@@ -160,6 +168,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:60px
     </a>
     <nav class="menu">
       <a href="#recursos">Recursos</a>
+      <a href="#resumo-anual">Resumo anual</a>
       <a href="#telas">Telas</a>
       <a href="#baixar">Baixar</a>
       <a href="#ajuda">Ajuda</a>
@@ -182,7 +191,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:60px
         </a>
         <a href="#baixar" class="btn btn-ghost">
           <span style="font-size:22px">🪟</span>
-          <span class="stack">Baixar para Windows<small>v1.9.8 · 101 MB</small></span>
+          <span class="stack">Baixar para Windows<small>v1.9.11 · 101 MB</small></span>
         </a>
       </div>
       <p class="hero-note">
@@ -232,9 +241,30 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:60px
       <div class="card" style="border-color:rgba(56,189,248,.45)"><div class="ico i-blue">💧</div><h3>Hidratação <span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(56,189,248,.4);border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle">Novo</span></h3><p>O app calcula sua meta diária de água pelo seu peso e envia lembretes nos horários que você escolher. Registre cada copo com um toque e acompanhe os últimos 7 dias em um gráfico.</p></div>
       <div class="card"><div class="ico i-blue">🕑</div><h3>Histórico Médico</h3><p>Todo atendimento realizado fica registrado com médico, local, diagnóstico e observações. Busque por texto e exporte em PDF para levar na próxima consulta.</p></div>
       <div class="card"><div class="ico i-purple">📄</div><h3>Documentos</h3><p>Fotografe ou anexe pedidos, resultados, receitas e carteirinha do convênio. Cada documento fica vinculado à consulta ou ao exame correspondente.</p></div>
-      <div class="card"><div class="ico i-green">📈</div><h3>Resumo anual do checkup</h3><p>Importe o arquivo com o resumo do seu ano e veja no app os gráficos, a evolução dos exames, os laudos, a conclusão e o relatório em PDF. O app só mostra o que vem no arquivo: não interpreta exames.</p></div>
+      <div class="card"><div class="ico i-green">📈</div><h3>Resumo anual do checkup <span class="badge" style="font-size:12px;padding:3px 10px">Novo</span></h3><p>Arquive o relatório de cada ano e consulte quando quiser: gráficos, evolução dos exames, laudos, conclusão e o PDF completo.</p><p style="margin-top:12px"><a href="#resumo-anual" style="color:var(--primary);font-weight:600">Conhecer →</a></p></div>
       <div class="card"><div class="ico i-orange">☁️</div><h3>Backup entre aparelhos</h3><p>Gere um backup completo e restaure no celular ou no computador. Os dados circulam entre Android e Windows sem você digitar nada de novo.</p></div>
       <div class="card"><div class="ico i-red">🔒</div><h3>Privacidade de verdade</h3><p>Bloqueio por PIN ou biometria. Nenhum dado de saúde sai do seu aparelho — não existe servidor, nuvem nossa nem conta obrigatória.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="resumo-anual">
+  <div class="wrap anual">
+    <div>
+      <p class="eyebrow">Novo na versão 1.9.11 · Android e Windows</p>
+      <h2 style="font-size:clamp(28px,3.6vw,40px)">O relatório anual do seu checkup, arquivado no app</h2>
+      <p class="lead" style="margin-top:16px">Guarde o relatório de cada ano e tenha o histórico dos seus checkups sempre à mão, no celular e no computador.</p>
+      <ul>
+        <li><b>Um relatório por ano.</b> Importe o arquivo na aba Docs, em Importar Resumo. Ele fica guardado no Consolidado.</li>
+        <li><b>O ano em gráficos.</b> Atendimentos por mês, evolução de cada exame, laudos e conclusão.</li>
+        <li><b>PDF completo arquivado.</b> O relatório fica em Documentos e abre com um toque, para levar à consulta.</li>
+        <li><b>Incluído no backup.</b> Os relatórios passam do celular para o computador, e vice-versa.</li>
+      </ul>
+      <p style="margin-top:24px;font-size:15px;color:var(--muted)">O arquivo do resumo é preparado fora do aplicativo. O CheckupPessoal mostra o que vem nele: não interpreta exames nem faz diagnóstico. Telas com dados fictícios.</p>
+    </div>
+    <div class="anual-fotos">
+      <img src="assets/img/app-10-checkup-resumo.jpeg" alt="Resumo anual do checkup: totais do ano, exames de sangue e botão que abre o relatório completo em PDF">
+      <img src="assets/img/app-11-checkup-exames.jpeg" alt="Evolução dos exames no resumo anual: último resultado, situação e gráfico de cada exame">
     </div>
   </div>
 </section>
@@ -294,19 +324,19 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:60px
         </div>
         <a class="btn btn-primary" href="https://github.com/ptgsouza/checkuppessoal-android/releases/latest/download/CheckupPessoal-Android.apk">Baixar APK</a>
         <a class="btn btn-ghost" href="#contato">Participar do teste na Play Store</a>
-        <p class="hint"><b>Instalando o APK:</b> ao abrir o arquivo, o Android pede permissão para instalar de fontes desconhecidas. Toque em <b>Configurações → Permitir desta fonte</b> e volte.<br><br><b>Play Store:</b> o app está em fase de teste interno, aberto apenas a quem se cadastra no programa de testadores. Enquanto isso, o APK acima é a forma de instalar.<br><br><b>Verificação de integridade</b> — SHA-256 do arquivo:<br><code style="font-size:12.5px;word-break:break-all;color:var(--muted)">c762c41d116e83fc20f7403b471933769de7289acf15429774a0f7bbc5bfca8b</code></p>
+        <p class="hint"><b>Instalando o APK:</b> ao abrir o arquivo, o Android pede permissão para instalar de fontes desconhecidas. Toque em <b>Configurações → Permitir desta fonte</b> e volte.<br><br><b>Play Store:</b> o app está em fase de teste fechado, aberto apenas a quem se cadastra no programa de testadores. Enquanto isso, o APK acima é a forma de instalar.<br><br><b>Verificação de integridade</b> — SHA-256 do arquivo:<br><code style="font-size:12.5px;word-break:break-all;color:var(--muted)">c762c41d116e83fc20f7403b471933769de7289acf15429774a0f7bbc5bfca8b</code></p>
       </div>
       <div class="dl-card">
         <div class="dl-head"><span class="os">🪟</span><h3>Windows</h3></div>
-        <span class="badge">Versão 1.9.8</span>
+        <span class="badge">Versão 1.9.11</span>
         <div class="dl-meta">
           <div><b>101 MB</b>tamanho</div>
           <div><b>Windows 10/11</b>64 bits</div>
-          <div><b>01/10/2026</b>lançamento</div>
+          <div><b>22/12/2026</b>lançamento</div>
         </div>
         <a class="btn btn-primary" href="https://github.com/ptgsouza/checkuppessoal-windows/releases/latest/download/CheckupPessoal-Windows.exe">Baixar instalador (.exe)</a>
         <a class="btn btn-ghost" href="#ajuda">Ver guia de instalação</a>
-        <p class="hint"><b>Aviso do Windows:</b> por ser um instalador independente, o SmartScreen pode exibir um alerta. Clique em <b>Mais informações → Executar assim mesmo</b>.<br><br><b>Verificação de integridade</b> — SHA-256 do arquivo:<br><code style="font-size:12.5px;word-break:break-all;color:var(--muted)">936a1341b5210f90796542972cac89b655b57889ef8c1b490801ef048fc93f14</code><br><span style="font-size:13.5px">Para conferir no Windows: <code>certutil -hashfile CheckupPessoal-Windows.exe SHA256</code></span></p>
+        <p class="hint"><b>Aviso do Windows:</b> por ser um instalador independente, o SmartScreen pode exibir um alerta. Clique em <b>Mais informações → Executar assim mesmo</b>.<br><br><b>Atualizando:</b> feche o CheckupPessoal antes de instalar. Seus dados são mantidos. Se aparecer o <b>erro 1400</b>, reinicie o computador e abra o aplicativo de novo.<br><br><b>Verificação de integridade</b> — SHA-256 do arquivo:<br><code style="font-size:12.5px;word-break:break-all;color:var(--muted)">9d4c58239757e3787386db23bff7c44127177d124c91da81b7ca36790fa04197</code><br><span style="font-size:13.5px">Para conferir no Windows: <code>certutil -hashfile CheckupPessoal-Windows.exe SHA256</code></span></p>
       </div>
     </div>
   </div>
@@ -371,14 +401,14 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:60px
 
     <form class="form-box" style="margin-top:26px" data-cp-form data-assunto="Quero ser testador — CheckupPessoal">
       <h3>Quer testar as versões novas antes?</h3>
-      <p>O CheckupPessoal tem um programa de testadores pelo teste interno da Play Store. Informe seu nome e o <b>e-mail da sua conta Google</b> para receber o convite.</p>
+      <p>O CheckupPessoal tem um programa de testadores pelo teste fechado da Play Store. Informe seu nome e o <b>e-mail da sua conta Google</b> para receber o convite.</p>
       <div class="row">
         <div class="field"><label for="t-nome">Nome</label><input id="t-nome" name="Nome" type="text" autocomplete="name" required></div>
         <div class="field"><label for="t-zap">WhatsApp <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input id="t-zap" name="WhatsApp" type="tel" autocomplete="tel" placeholder="(19) 90000-0000"></div>
       </div>
       <div class="field"><label for="t-google">E-mail da sua conta Google</label>
         <input id="t-google" name="E-mail da conta Google" type="email" required>
-        <p class="dica">Necessário para liberar o teste interno na Play Store — ele só funciona com endereços cadastrados.</p>
+        <p class="dica">Necessário para liberar o teste fechado na Play Store — ele só funciona com endereços cadastrados.</p>
       </div>
       <label class="check"><input type="checkbox" name="Quer ser testador" value="Sim"><span>Quero ser testador oficial e receber as versões beta.</span></label>
       <label class="check"><input type="checkbox" required><span>Aceito receber e-mails sobre novas versões e concordo com a <a href="privacidade.html" style="color:var(--primary)">Política de Privacidade</a>.</span></label>
@@ -400,7 +430,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:60px
       <details><summary>Meus dados de saúde vão para a internet?</summary><p>Não. Tudo fica gravado no banco de dados do próprio aparelho. Não existe servidor nem sincronização automática. Seus dados só saem do aparelho se você gerar um backup e escolher para onde enviá-lo.</p></details>
       <details><summary>Preciso de internet para usar?</summary><p>Não. O app funciona 100% offline, inclusive os alarmes de remédio e os alertas de consulta.</p></details>
       <details><summary>Como levo meus dados do celular para o computador?</summary><p>Em Configurações → Gerar Backup, o app cria um arquivo único. Envie esse arquivo para o computador (Drive, e-mail, cabo) e use Restaurar Dados de Backup na versão Windows. Funciona também no sentido contrário.</p></details>
-      <details><summary>O app está na Google Play?</summary><p>Está em fase de teste interno. Você pode baixar o APK direto por este site agora, ou pedir acesso ao teste interno pelo programa de testadores.</p></details>
+      <details><summary>O app está na Google Play?</summary><p>Está em fase de teste fechado. Você pode baixar o APK direto por este site agora, ou pedir acesso ao teste fechado pelo programa de testadores.</p></details>
       <details><summary>Posso usar para acompanhar outra pessoa?</summary><p>Hoje o app é de uso individual por aparelho. O suporte a múltiplos perfis no mesmo aparelho — pensado para quem cuida do cônjuge ou dos pais — está no roteiro das próximas versões.</p></details>
       <details><summary>O app avisa sobre consultas e remédios?</summary><p>Sim. Você recebe alertas de consulta com 30, 15, 7 e 1 dia e 1 hora de antecedência (configurável), e alarmes de remédio nos horários que você cadastrar.</p></details>
       <details><summary>Existe versão para iPhone?</summary><p>Ainda não. Hoje o CheckupPessoal está disponível para Android e Windows.</p></details>
